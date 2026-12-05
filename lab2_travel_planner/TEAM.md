@@ -45,7 +45,7 @@ Paste the output of `git shortlog -sn` here on the day of the defence (neither n
 10. Settings (dark mode, default region, photo path) in shared_preferences, read in `main()` before `runApp`. — Mukhamedali Daniyaruly
 
 ## Backend
-- **Catalogue:** REST Countries — `https://restcountries.com/v3.1` (read-only). `/all` requires `?fields=` (max 10 fields).
+- **Catalogue:** REST Countries v3.1 dataset — `https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json` (read-only, no key; the old `restcountries.com/v3.1` API was shut down).
 - **Collection:** MockAPI.io — `https://<YOUR_ID>.mockapi.io/api/v1/trips`.
 
 ### Setting up MockAPI (must be done once by the team)
@@ -53,4 +53,4 @@ Paste the output of `git shortlog -sn` here on the day of the defence (neither n
 2. **New resource** named `trips` with fields: `countryCode` (String), `countryName` (String), `startDate` (String), `endDate` (String), `budget` (Number), `notes` (String), `rating` (Number), `status` (String). `id` is created automatically.
 3. Copy the project host (e.g. `65f1a2b3c4d5e6f7a8b9c0d1.mockapi.io`) into `env/prod.json` and `env/local.json` as `TRIPS_HOST`.
 4. Delete any faker-generated rows or make sure `status` is `planned` or `done` and dates are `yyyy-MM-dd` — otherwise the app shows "Unexpected response" (that is `BadResponseException` doing its job).
-5. Take Postman screenshots of GET / POST / PUT / DELETE on `trips` and of `GET https://restcountries.com/v3.1/name/kazakhstan?fields=name,cca2,flags` into `docs/`.
+5. Take Postman screenshots of GET / POST / PUT / DELETE on `trips` and of `GET https://gitlab.com/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json` into `docs/`.

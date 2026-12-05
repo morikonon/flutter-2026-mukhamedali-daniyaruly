@@ -22,31 +22,29 @@ HttpCountryRepository repoWith(
 );
 
 void main() {
-  test('search uses the API query /name/{q} with fields', () async {
+  test('search downloads the dataset and filters by name', () async {
     late Uri url;
     final cache = FakeCountriesCache();
     final repo = repoWith((req) async {
       url = req.url;
       return http.Response.bytes(utf8.encode(jsonEncode([countryJson])), 200);
     }, cache);
-    final r = await repo.search(query: 'kaz');
-    expect(url.path, '/v3.1/name/kaz');
-    expect(url.queryParameters['fields'], contains('maps'));
+    final r = await repo.search(query: 'KAZ');
+    expect(url.path, HttpCountryRepository.path);
     expect((r.items.length, r.fromCache, cache.saved?.length), (1, false, 1));
   });
 
-  test('no query, no region → /all (fields is required there)', () async {
-    late Uri url;
-    final repo = repoWith((req) async {
-      url = req.url;
-      return http.Response('[]', 200);
-    });
-    await repo.search();
-    expect(url.path, '/v3.1/all');
-    expect((url.queryParameters['fields'] ?? '').split(','), hasLength(10));
+  test('name or region that does not match → empty list', () async {
+    final repo = repoWith(
+      (_) async =>
+          http.Response.bytes(utf8.encode(jsonEncode([countryJson])), 200),
+    );
+    expect((await repo.search(query: 'zzz')).items, isEmpty);
+    expect((await repo.search(region: 'Europe')).items, isEmpty);
+    expect((await repo.search(region: 'Asia')).items, hasLength(1));
   });
 
-  test('404 on search = nothing found → empty list', () async {
+  test('404 → empty list', () async {
     final repo = repoWith((_) async => http.Response('{"status":404}', 404));
     final r = await repo.search(query: 'zzz');
     expect(r.items, isEmpty);

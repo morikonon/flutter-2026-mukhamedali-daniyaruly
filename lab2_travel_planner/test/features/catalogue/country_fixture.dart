@@ -1,4 +1,4 @@
-// Ответ restcountries.com/v3.1/name/kazakhstan?fields=… (сокращён до нужных полей).
+// Казахстан из датасета REST Countries v3.1 (сокращён до нужных полей).
 const Map<String, dynamic> countryJson = {
   'cca2': 'KZ',
   'name': {'common': 'Kazakhstan', 'official': 'Republic of Kazakhstan'},
