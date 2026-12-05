@@ -1,0 +1,5 @@
+{
+  "ENV": "local",
+  "BOOKS_HOST": "openlibrary.org",
+  "SHELF_HOST": "YOUR_ID.mockapi.io"
+}
