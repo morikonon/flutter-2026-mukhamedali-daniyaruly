@@ -86,4 +86,20 @@ void main() {
     expect(find.text('\$1100 of \$1800'), findsOneWidget);
     expect(find.text('Hotel in Rome'), findsOneWidget);
   });
+
+  testWidgets('settings: dark mode switch, sign out → login without back', (
+    tester,
+  ) async {
+    await tester.pumpWidget(appWith(Routes.settings));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Dark mode'));
+    await tester.pumpAndSettle();
+    final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
+    expect(app.themeMode, ThemeMode.dark);
+
+    await tester.tap(find.text('Sign out'));
+    await tester.pumpAndSettle();
+    expect(find.text('Sign in'), findsOneWidget);
+    expect(find.byType(BackButton), findsNothing);
+  });
 }

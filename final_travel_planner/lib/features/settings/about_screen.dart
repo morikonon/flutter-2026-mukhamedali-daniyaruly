@@ -51,7 +51,13 @@ class _AboutScreenState extends State<AboutScreen> {
               ),
               const ListTile(
                 title: Text('Fakes'),
-                subtitle: Text(Env.useFakes ? 'on (offline demo)' : 'off'),
+                subtitle: Text(
+                  Env.useFakes
+                      ? 'on (offline demo)'
+                      : Env.fakeCollection
+                      ? 'trips and expenses only'
+                      : 'off',
+                ),
               ),
               ListTile(
                 leading: const Icon(Icons.description),

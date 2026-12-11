@@ -1,21 +1,10 @@
-import '../../core/api/json_read.dart';
-
-// Вложенный объект "name": {"common": ..., "official": ...} — свой fromJson (R13).
+// В API имя приходит двумя строками: "name" (по-английски) и "nativeName" (на языке страны).
 class CountryName {
-  const CountryName({required this.common, required this.official});
+  const CountryName({required this.common, required this.native});
 
   final String common;
-  final String official;
+  final String native;
 
-  factory CountryName.fromJson(Map<String, dynamic> json) => CountryName(
-    common: json.read<String>('common'),
-    official: json.read<String>('official'),
-  );
-
-  Map<String, dynamic> toJson() => {'common': common, 'official': official};
-
-  CountryName copyWith({String? common, String? official}) => CountryName(
-    common: common ?? this.common,
-    official: official ?? this.official,
-  );
+  CountryName copyWith({String? common, String? native}) =>
+      CountryName(common: common ?? this.common, native: native ?? this.native);
 }

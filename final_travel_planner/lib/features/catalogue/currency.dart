@@ -1,6 +1,6 @@
 import '../../core/api/json_read.dart';
 
-// В API валюты — это словарь {"EUR": {"name": "Euro", "symbol": "€"}}; код берём из ключа.
+// В API валюты — список объектов {"code": "EUR", "name": "Euro", "symbol": "€"}.
 class Currency {
   const Currency({required this.code, required this.name, this.symbol});
 
@@ -8,13 +8,17 @@ class Currency {
   final String name;
   final String? symbol;
 
-  factory Currency.fromJson(String code, Map<String, dynamic> json) => Currency(
-    code: code,
+  factory Currency.fromJson(Map<String, dynamic> json) => Currency(
+    code: json.read<String>('code'),
     name: json.read<String>('name'),
     symbol: json.read<String?>('symbol'),
   );
 
-  Map<String, dynamic> toJson() => {'name': name, 'symbol': symbol};
+  Map<String, dynamic> toJson() => {
+    'code': code,
+    'name': name,
+    'symbol': symbol,
+  };
 
   String get label =>
       symbol == null ? '$name ($code)' : '$name ($symbol, $code)';

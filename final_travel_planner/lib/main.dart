@@ -37,16 +37,21 @@ Future<void> main() async {
   final CountryRepository countries;
   final TripRepository trips;
   final ExpenseRepository expenses;
+  const delay = Duration(milliseconds: 600);
+  // Каталог и коллекция выбираются отдельно: так можно взять реальные страны,
+  // а поездки и расходы оставить фейковыми.
   if (Env.useFakes) {
-    const delay = Duration(milliseconds: 600);
     countries = FakeCountryRepository(fail: Env.fakeFail, delay: delay);
+  } else {
+    countries = HttpCountryRepository(
+      ApiClient(null, host: Env.countriesHost),
+      CountriesCache(),
+    );
+  }
+  if (Env.useFakes || Env.fakeCollection) {
     trips = FakeTripRepository(fail: Env.fakeFail, delay: delay);
     expenses = FakeExpenseRepository(fail: Env.fakeFail, delay: delay);
   } else {
-    countries = HttpCountryRepository(
-      ApiClient(null, host: Env.countriesHost, store: store),
-      CountriesCache(),
-    );
     // trips и expenses — два ресурса одного MockAPI-проекта, клиент общий
     final mockApi = ApiClient(null, host: Env.host, store: store);
     trips = HttpTripRepository(mockApi);

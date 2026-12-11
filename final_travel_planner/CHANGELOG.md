@@ -5,7 +5,10 @@
 - Expenses screen: "spent of budget" card with a progress bar, "left" / "over budget", totals per category; side by side at 600 px and wider.
 - Trips: search by country as you type (400 ms debounce) and infinite scroll; search, paging and sorting are done by MockAPI.
 - Trips list: tapping a trip opens its expenses; editing moved to the expenses screen; empty search offers "Clear search".
-- Nine screens, 71 tests. Version bumped to 1.1.0+3.
+- Catalogue moved to countries.dev (REST Countries closed its free API): search and region filter run on the server again; the countries cache is off on the web.
+- `FAKE_COLLECTION=true`: real countries with fake trips and expenses.
+- A 401 from the API opens the login screen and clears the token.
+- Nine screens, 74 tests. Version bumped to 1.1.0+3.
 
 
 ## v1.0.1 (build 2)

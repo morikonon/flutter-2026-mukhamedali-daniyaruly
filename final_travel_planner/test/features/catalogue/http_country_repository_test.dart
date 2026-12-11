@@ -22,29 +22,30 @@ HttpCountryRepository repoWith(
 );
 
 void main() {
-  test('search downloads the dataset and filters by name', () async {
+  test('search goes to the server as /name/{q}', () async {
     late Uri url;
     final cache = FakeCountriesCache();
     final repo = repoWith((req) async {
       url = req.url;
       return http.Response.bytes(utf8.encode(jsonEncode([countryJson])), 200);
     }, cache);
-    final r = await repo.search(query: 'KAZ');
-    expect(url.path, HttpCountryRepository.path);
+    final r = await repo.search(query: 'kaz');
+    expect(url.path, '/name/kaz');
     expect((r.items.length, r.fromCache, cache.saved?.length), (1, false, 1));
   });
 
-  test('name or region that does not match → empty list', () async {
-    final repo = repoWith(
-      (_) async =>
-          http.Response.bytes(utf8.encode(jsonEncode([countryJson])), 200),
-    );
-    expect((await repo.search(query: 'zzz')).items, isEmpty);
-    expect((await repo.search(region: 'Europe')).items, isEmpty);
-    expect((await repo.search(region: 'Asia')).items, hasLength(1));
+  test('region → /region/{r}, nothing → /countries', () async {
+    final paths = <String>[];
+    final repo = repoWith((req) async {
+      paths.add(req.url.path);
+      return http.Response('[]', 200);
+    });
+    await repo.search(region: 'Asia');
+    await repo.search();
+    expect(paths, ['/region/Asia', '/countries']);
   });
 
-  test('404 → empty list', () async {
+  test('404 on search = nothing found → empty list', () async {
     final repo = repoWith((_) async => http.Response('{"status":404}', 404));
     final r = await repo.search(query: 'zzz');
     expect(r.items, isEmpty);

@@ -51,12 +51,12 @@ class CountryDetailScreen extends StatelessWidget {
             semanticLabel: c.flags.alt,
             errorBuilder: (_, _, _) => const Icon(Icons.flag, size: 96),
           ),
-          _row('Official name', c.name.official),
+          _row('Native name', c.name.native),
           _row('Capital', c.capitalLabel),
           _row('Region', '${c.region} · ${c.subregion ?? '—'}'),
           _row('Population', '${c.population}'),
           _row('Currencies', c.currencies.map((x) => x.label).join('\n')),
-          _row('Languages', c.languages.values.join(', ')),
+          _row('Languages', c.languages.join(', ')),
           if (maps != null)
             ListTile(
               leading: const Icon(Icons.map),
