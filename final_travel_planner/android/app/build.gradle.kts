@@ -13,8 +13,8 @@ val keystoreProperties = Properties().apply {
 }
 
 android {
-    namespace = "kz.mukhamedali.travelplanner"
-    compileSdk = flutter.compileSdkVersion
+    namespace = "kz.mukhamedaliandalikhan.travelplanner"
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -23,7 +23,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "kz.mukhamedali.travelplanner"
+        applicationId = "kz.mukhamedaliandalikhan.travelplanner"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

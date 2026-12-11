@@ -72,7 +72,7 @@ Full list with rejected alternatives: [docs/decisions.md](docs/decisions.md).
 - The fake repositories keep the same rules as the server (ids from the "server", 404 on an unknown id) and can fail on demand with `fail` / `FAKE_FAIL`. — Tursynkhan Alikhan
 
 ## Pre-release checklist (14 boxes)
-- [x] 1. applicationId `kz.mukhamedali.travelplanner`, namespace the same — `android/app/build.gradle.kts`
+- [x] 1. applicationId `kz.mukhamedaliandalikhan.travelplanner`, namespace the same — `android/app/build.gradle.kts`
 - [x] 2. versionCode / versionName / minSdk / targetSdk from `flutter.*` — `build.gradle.kts`
 - [x] 3. version bumped to `1.1.0+3` — `pubspec.yaml`, `CHANGELOG.md`
 - [ ] 4. upload keystore generated, kept outside the project, backed up — _to do: copy `android/key.properties` + the `.jks`_
