@@ -52,10 +52,10 @@ Future<void> main() async {
     trips = FakeTripRepository(fail: Env.fakeFail, delay: delay);
     expenses = FakeExpenseRepository(fail: Env.fakeFail, delay: delay);
   } else {
-    // trips и expenses — два ресурса одного MockAPI-проекта, клиент общий
-    final mockApi = ApiClient(null, host: Env.host, store: store);
-    trips = HttpTripRepository(mockApi);
-    expenses = HttpExpenseRepository(mockApi);
+    trips = HttpTripRepository(ApiClient(null, host: Env.host, store: store));
+    expenses = HttpExpenseRepository(
+      ApiClient(null, host: Env.expensesHost, store: store),
+    );
   }
 
   runApp(

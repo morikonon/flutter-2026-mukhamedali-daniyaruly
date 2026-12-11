@@ -30,7 +30,7 @@ void main() {
     final items = await repo.getForTrip('7');
     expect(
       (url.path, url.queryParameters['tripId']),
-      ('/api/v1/expenses', '7'),
+      ('/expenses', '7'),
     );
     expect(items.single.title, 'Sushi');
   });

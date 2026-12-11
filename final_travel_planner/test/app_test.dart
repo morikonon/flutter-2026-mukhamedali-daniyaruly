@@ -85,6 +85,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('\$1100 of \$1800'), findsOneWidget);
     expect(find.text('Hotel in Rome'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Edit trip'));
+    await tester.pumpAndSettle();
+    expect(find.text('Edit trip'), findsOneWidget);
   });
 
   testWidgets('settings: dark mode switch, sign out → login without back', (

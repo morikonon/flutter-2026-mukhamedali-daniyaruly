@@ -2,7 +2,12 @@
 abstract final class Env {
   static const host = String.fromEnvironment(
     'TRIPS_HOST',
-    defaultValue: 'YOUR_ID.mockapi.io',
+    defaultValue: '6b145435aa93651fbc35ec4c.mockapi.io',
+  );
+  // расходы живут в отдельном MockAPI-проекте (у бесплатного аккаунта лимит ресурсов)
+  static const expensesHost = String.fromEnvironment(
+    'EXPENSES_HOST',
+    defaultValue: '6b1c3c6011ecea21e8b80a99.mockapi.io',
   );
   static const countriesHost = String.fromEnvironment(
     'COUNTRIES_HOST',

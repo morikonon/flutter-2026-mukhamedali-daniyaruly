@@ -1,1 +1,1 @@
-{ "TRIPS_HOST": "YOUR_ID.mockapi.io", "COUNTRIES_HOST": "countries.dev", "ENV": "local" }
+{ "TRIPS_HOST": "6b145435aa93651fbc35ec4c.mockapi.io", "EXPENSES_HOST": "6b1c3c6011ecea21e8b80a99.mockapi.io", "COUNTRIES_HOST": "countries.dev", "ENV": "local" }

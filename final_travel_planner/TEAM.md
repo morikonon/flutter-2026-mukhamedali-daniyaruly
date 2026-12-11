@@ -49,7 +49,7 @@ Paste the output of `git shortlog -sn` here on the day of the defence (every mem
 
 ## Backend
 - **Catalogue:** countries.dev — `https://countries.dev/countries`, `/name/{q}`, `/region/{r}` (read-only, no key, CORS open).
-- **Collection:** MockAPI.io — `https://<YOUR_ID>.mockapi.io/api/v1/trips` and `https://<YOUR_ID>.mockapi.io/api/v1/expenses` (one project, two resources).
+- **Collection:** MockAPI.io — `https://6b145435aa93651fbc35ec4c.mockapi.io/api/v1/trips` and `https://6b1c3c6011ecea21e8b80a99.mockapi.io/expenses` (two MockAPI projects: the free plan limits resources, so each resource has its own host — `TRIPS_HOST`, `EXPENSES_HOST`).
 
 ### Setting up MockAPI (must be done once by the team)
 1. Sign in at mockapi.io → **New project**, API prefix `/api/v1`.

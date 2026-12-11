@@ -8,7 +8,7 @@ class HttpExpenseRepository implements ExpenseRepository {
   HttpExpenseRepository(this._api);
 
   final ApiClient _api;
-  static const _path = '/api/v1/expenses';
+  static const _path = '/expenses';
 
   // MockAPI фильтрует по любому полю: ?tripId=7 вернёт расходы только этой поездки.
   @override

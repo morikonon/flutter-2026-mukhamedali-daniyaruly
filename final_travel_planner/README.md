@@ -38,7 +38,7 @@ Login: any email with `@` and a password of 8+ characters; `wrongpass` shows the
 - Storage: token → flutter_secure_storage; settings + photo path → shared_preferences; countries cache + photo → documents directory.
 
 ## What is new compared to Lab 2
-- **expenses** (new feature): `Expense` model, `ExpenseRepository` (Http + Fake, MockAPI `/api/v1/expenses?tripId=`), `ExpensesModel` that joins the trip budget with its expenses (total, left, over budget, per category), the expenses screen (budget card + list, side by side at 600 px) and the expense form.
+- **expenses** (new feature): `Expense` model, `ExpenseRepository` (Http + Fake, MockAPI `/expenses?tripId=` (separate project)), `ExpensesModel` that joins the trip budget with its expenses (total, left, over budget, per category), the expenses screen (budget card + list, side by side at 600 px) and the expense form.
 - **trips search and paging** (F4): `getPage(query, page)` sends `search`, `page`, `limit=10`, `sortBy=startDate` to MockAPI; `TripsModel.search` waits 400 ms after the last key; the list loads the next page near the bottom.
 - Nine screens: login, countries, country detail, my trips, trip form, **expenses**, **expense form**, settings, about.
 
