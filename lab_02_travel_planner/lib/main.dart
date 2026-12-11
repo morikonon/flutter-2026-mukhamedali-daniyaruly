@@ -39,7 +39,7 @@ Future<void> main() async {
     trips = FakeTripRepository(fail: Env.fakeFail, delay: delay);
   } else {
     countries = HttpCountryRepository(
-      ApiClient(null, host: Env.countriesHost, store: store),
+      ApiClient(null, host: Env.countriesHost),
       CountriesCache(),
     );
     trips = HttpTripRepository(ApiClient(null, host: Env.host, store: store));

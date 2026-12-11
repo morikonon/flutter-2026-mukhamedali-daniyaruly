@@ -1,15 +1,19 @@
-// Казахстан из датасета REST Countries v3.1 (сокращён до нужных полей).
+// Казахстан в том виде, в каком его отдаёт countries.dev (сокращён до нужных полей).
 const Map<String, dynamic> countryJson = {
-  'cca2': 'KZ',
-  'name': {'common': 'Kazakhstan', 'official': 'Republic of Kazakhstan'},
+  'alpha2Code': 'KZ',
+  'name': 'Kazakhstan',
+  'nativeName': 'Қазақстан',
   'flags': {'png': 'https://flagcdn.com/w320/kz.png', 'alt': 'Flag of KZ'},
   'region': 'Asia',
   'subregion': 'Central Asia',
   'population': 18754440,
-  'capital': ['Astana'],
-  'currencies': {
-    'KZT': {'name': 'Kazakhstani tenge', 'symbol': '₸'},
-  },
-  'languages': {'kaz': 'Kazakh', 'rus': 'Russian'},
+  'capital': 'Astana',
+  'currencies': [
+    {'code': 'KZT', 'name': 'Kazakhstani tenge', 'symbol': '₸'},
+  ],
+  'languages': [
+    {'name': 'Kazakh'},
+    {'name': 'Russian'},
+  ],
   'maps': {'googleMaps': 'https://goo.gl/maps/8VohJGu7ShuzZYyeA'},
 };

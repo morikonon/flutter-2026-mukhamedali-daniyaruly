@@ -13,11 +13,13 @@ import 'api_exception.dart';
 class ApiClient {
   // null → настоящий http.Client; в тестах сюда передаётся MockClient.
   // Так main.dart не импортирует package:http (R10).
-  ApiClient(http.Client? client, {required this.host, required this._store})
+  // store == null → публичный API без токена: лишний Authorization в браузере
+  // вызывает CORS-preflight, который countries.dev не пропускает.
+  ApiClient(http.Client? client, {required this.host, this._store})
     : _client = client ?? http.Client();
 
   final http.Client _client;
-  final SecureStore _store;
+  final SecureStore? _store;
   final String host;
 
   static const timeout = Duration(seconds: 10);
@@ -60,7 +62,7 @@ class ApiClient {
     // Токен добавляется здесь, поэтому ни репозиторий, ни экран его не видят.
     final headers = {
       'Accept': 'application/json',
-      if (await _store.readToken() case final t?) 'Authorization': 'Bearer $t',
+      if (await _store?.readToken() case final t?) 'Authorization': 'Bearer $t',
     };
     final watch = Stopwatch()..start();
     final http.Response res;

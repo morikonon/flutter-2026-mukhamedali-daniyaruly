@@ -43,7 +43,7 @@ Full table, workflow and contributions: [TEAM.md](TEAM.md).
 
 ## Decisions
 - The catalogue searches through the API's own `/name/{query}` endpoint on the keyboard's Search/Done, never by filtering a list fetched whole. — Mukhamedali Daniyaruly
-- REST Countries shut down v1–v4 (v5 needs an account and a key), so the app downloads the same v3.1 dataset from the project's own source repo (`gitlab.com/restcountries/...countriesV3.1.json`, 250 countries, no key) and filters by name/region in `HttpCountryRepository`. — Mukhamedali Daniyaruly
+- REST Countries shut down v1–v4 and v5 needs a key, so the catalogue uses **countries.dev**: the same kind of public API with server-side search (`/name/{q}`, `/region/{r}`); only the repository and `Country.fromJson` changed. — Mukhamedali Daniyaruly
 - A 404 from a name search is mapped to an empty list in the repository, so the user sees "No countries match" instead of an error. — Mukhamedali Daniyaruly
 - `ApiException` is sealed and `ErrorView.messageFor` switches on it without a `default`, so a new subclass does not compile until it has a message. — Mukhamedali Daniyaruly
 - `fromJson` reads every field through `json.read<T>('field')`, which throws a `TypeError` naming the field, and the repository turns it into `BadResponseException('resource: field …')`. — Mukhamedali Daniyaruly

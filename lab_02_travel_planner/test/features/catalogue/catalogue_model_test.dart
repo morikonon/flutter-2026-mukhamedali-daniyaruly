@@ -7,7 +7,7 @@ void main() {
   test('load → items from the repository', () async {
     final model = CatalogueModel(FakeCountryRepository());
     await model.load();
-    expect((model.items.length, model.loading, model.error), (4, false, null));
+    expect((model.items.length, model.loading, model.error), (5, false, null));
   });
 
   test('load → NoConnection sets error and clears loading', () async {

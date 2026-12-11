@@ -10,40 +10,30 @@ class HttpCountryRepository implements CountryRepository {
   final ApiClient _api;
   final CountriesCache _cache;
 
-  // REST Countries закрыл v1–v4 (теперь только v5 с платным ключом).
-  // Тот же датасет v3.1 без ключа лежит в исходниках проекта: качаем его
-  // целиком (250 стран) и фильтруем здесь — модель Country не меняется.
-  static const path =
-      '/restcountries/restcountries/-/raw/master/src/main/resources/countriesV3.1.json';
-
+  // Поиск и фильтр по региону делает сам сервер countries.dev (как старый REST Countries).
   @override
   Future<CountriesResult> search({String query = '', String? region}) async {
+    final path = query.isNotEmpty
+        ? '/name/$query'
+        : region != null
+        ? '/region/$region'
+        : '/countries';
     try {
       final data = await _api.getJson(path);
       if (data is! List) {
         throw const BadResponseException('countries: expected a list');
       }
-      final all = [for (final e in data) _parse(e)];
-      final fresh = all.where((c) => _matches(c, query, region)).toList();
+      final fresh = [for (final e in data) _parse(e)];
       await _cache.save(fresh);
       return (items: fresh, fromCache: false);
     } on NotFoundException {
-      // файл не найден — показываем пустой список, а не ошибку
+      // countries.dev отвечает 404, когда поиск ничего не нашёл, — это пустой список, не ошибка
       return (items: <Country>[], fromCache: false);
     } on NoConnectionException {
       final saved = await _cache.load();
       if (saved == null) rethrow;
       return (items: saved, fromCache: true);
     }
-  }
-
-  // Поиск по имени (без учёта регистра) и фильтр по региону — как делал /name и /region.
-  static bool _matches(Country c, String query, String? region) {
-    final q = query.toLowerCase();
-    final nameOk =
-        c.name.common.toLowerCase().contains(q) ||
-        c.name.official.toLowerCase().contains(q);
-    return nameOk && (region == null || c.region == region);
   }
 
   // Граница с сервером: сломанный JSON превращается в ApiException, а не в падение экрана.

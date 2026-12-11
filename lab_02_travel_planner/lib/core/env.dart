@@ -6,7 +6,7 @@ abstract final class Env {
   );
   static const countriesHost = String.fromEnvironment(
     'COUNTRIES_HOST',
-    defaultValue: 'gitlab.com',
+    defaultValue: 'countries.dev',
   );
   static const name = String.fromEnvironment('ENV', defaultValue: 'local');
   static const useFakes = bool.fromEnvironment('USE_FAKES');

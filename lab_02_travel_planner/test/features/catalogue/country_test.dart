@@ -4,12 +4,13 @@ import 'package:travel_planner/features/catalogue/country.dart';
 import 'country_fixture.dart';
 
 void main() {
-  test('fromJson parses nested name, flags, currencies', () {
+  test('fromJson parses names, nested flags and currencies', () {
     final c = Country.fromJson(countryJson);
-    expect(c.name.official, 'Republic of Kazakhstan');
+    expect((c.name.common, c.name.native), ('Kazakhstan', 'Қазақстан'));
     expect(c.flags.png, endsWith('kz.png'));
     expect(c.currencies.single.label, 'Kazakhstani tenge (₸, KZT)');
     expect(c.capitalLabel, 'Astana');
+    expect(c.languages, ['Kazakh', 'Russian']);
   });
 
   test('population as a String → TypeError naming the field', () {
