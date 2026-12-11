@@ -1,28 +1,26 @@
 # TEAM — Travel Planner (Final Project)
 
-Team of four. Endterm and Final are the same project: it is submitted for the Endterm and defended at the Final.
+Team of two. Endterm and Final are the same project: it is submitted for the Endterm and defended at the Final.
 
 Split: **by feature** — every person owns one area end to end (model, repository, ChangeNotifier, screens, tests) and reviews another person's area.
 
 ## Members
 | Student | ID | Owns | Reviews |
 |---|---|---|---|
-| Mukhamedali Daniyaruly | 23B031269 | catalogue, `core/api`, `core/widgets`, `main.dart` / `app.dart`, release | trips |
-| Suleimen Madi | 23B030398 | trips: CRUD, form, validators, server search and paging | expenses |
-| Zhaxybayev Aibar | 23B030353 | expenses: model, repositories, budget screen, expense form | auth, settings |
-| Tursynkhan Alikhan | 23B030407 | auth, settings, `core/storage`, `env`, tests and `tool/check_layers.sh` | catalogue, core |
+| Mukhamedali Daniyaruly | 23B031269 | catalogue, trips (CRUD, form, validators, server search and paging), `core/api`, `core/widgets`, `main.dart` / `app.dart`, release | expenses, auth, settings |
+| Tursynkhan Alikhan | 23B030407 | expenses (model, repositories, budget screen, form), auth, settings, `core/storage`, `env`, tests and `tool/check_layers.sh` | catalogue, trips, core |
 
 ## Owners by folder
 | Area | Owner | Reviewer |
 |---|---|---|
 | `lib/features/catalogue/` + tests | Mukhamedali Daniyaruly | Tursynkhan Alikhan |
 | `lib/core/api/`, `lib/core/widgets/`, `lib/core/routes.dart`, `lib/main.dart`, `lib/app.dart` | Mukhamedali Daniyaruly | Tursynkhan Alikhan |
-| `lib/features/trips/` + tests | Suleimen Madi | Mukhamedali Daniyaruly |
-| `lib/features/expenses/` + tests | Zhaxybayev Aibar | Suleimen Madi |
-| `lib/features/auth/`, `lib/features/settings/` + tests, `test/app_test.dart` | Tursynkhan Alikhan | Zhaxybayev Aibar |
-| `lib/core/storage/`, `lib/core/env.dart`, `env/` | Tursynkhan Alikhan | Zhaxybayev Aibar |
+| `lib/features/trips/` + tests | Mukhamedali Daniyaruly | Tursynkhan Alikhan |
+| `lib/features/expenses/` + tests | Tursynkhan Alikhan | Mukhamedali Daniyaruly |
+| `lib/features/auth/`, `lib/features/settings/` + tests, `test/app_test.dart` | Tursynkhan Alikhan | Mukhamedali Daniyaruly |
+| `lib/core/storage/`, `lib/core/env.dart`, `env/` | Tursynkhan Alikhan | Mukhamedali Daniyaruly |
 | tests overall, `tool/check_layers.sh` | Tursynkhan Alikhan | Mukhamedali Daniyaruly |
-| release (signing, icon, splash, versions, GitHub Releases) | Mukhamedali Daniyaruly | all |
+| release (signing, icon, splash, versions, GitHub Releases) | Mukhamedali Daniyaruly | Tursynkhan Alikhan |
 
 ## Workflow
 - Branches: `feature/<name>` (e.g. `feature/trips-crud`, `feature/catalogue-cache`), one feature or fix per branch.
@@ -43,9 +41,9 @@ Paste the output of `git shortlog -sn` here on the day of the defence (every mem
 3. `ApiException` is sealed with six subclasses; `ErrorView.messageFor` switches on it with no `default`. — Mukhamedali Daniyaruly
 4. 404 from `/name/{query}` means "nothing found" and becomes an empty list in the repository. — Mukhamedali Daniyaruly
 5. Only the countries list is cached in a file; trips show an honest error offline, because a stale editable list would lie. — Mukhamedali Daniyaruly
-6. The trips list changes only after the server answers (create/update use the returned object, delete removes after 200/204). — Suleimen Madi
-7. `Trip.durationDays` / `daysLeftFrom(today)` live in the model; `today` is a parameter so tests do not depend on the clock. — Suleimen Madi
-8. Form rules live in `TripValidators` so every rule has a unit test. — Suleimen Madi
+6. The trips list changes only after the server answers (create/update use the returned object, delete removes after 200/204). — Mukhamedali Daniyaruly
+7. `Trip.durationDays` / `daysLeftFrom(today)` live in the model; `today` is a parameter so tests do not depend on the clock. — Mukhamedali Daniyaruly
+8. Form rules live in `TripValidators` so every rule has a unit test. — Mukhamedali Daniyaruly
 9. Fake sign-in: any email + password ≥ 8 chars; `wrongpass` simulates a server rejection. — Tursynkhan Alikhan
 10. Settings (dark mode, default region, photo path) in shared_preferences, read in `main()` before `runApp`. — Tursynkhan Alikhan
 

@@ -46,14 +46,12 @@ Login: any email with `@` and a password of 8+ characters; `wrongpass` shows the
 `flutter test` — **74 tests**, offline, about 20 s: fromJson valid / wrong type / round trip for both models, ApiClient mappings (401, 404, 422, 500, SocketException, not-JSON, POST≠201), repositories with `MockClient` (cache fallback, 404-as-empty, field name in `BadResponseException`), two+ rules per ChangeNotifier, validators, `durationDays` / `daysLeft`, widget tests for all three lists (error + Retry), expenses model (total / left / over budget / by category), trips paging and debounce, the form (PopScope, Save returns the trip) and the auth gate.
 
 ## Team
-Made by a team of four for the Endterm / Final:
+Made by a team of two for the Endterm / Final:
 
 | Student | ID | Owns | Reviews |
 |---|---|---|---|
-| Mukhamedali Daniyaruly | 23B031269 | catalogue, `core/api`, `core/widgets`, `main.dart` / `app.dart`, release | trips |
-| Suleimen Madi | 23B030398 | trips: CRUD, form, validators, server search and paging | expenses |
-| Zhaxybayev Aibar | 23B030353 | expenses: model, repositories, budget screen, expense form | auth, settings |
-| Tursynkhan Alikhan | 23B030407 | auth, settings, `core/storage`, `env`, tests and `tool/check_layers.sh` | catalogue, core |
+| Mukhamedali Daniyaruly | 23B031269 | catalogue, trips (CRUD, form, validators, server search and paging), `core/api`, `core/widgets`, `main.dart` / `app.dart`, release | expenses, auth, settings |
+| Tursynkhan Alikhan | 23B030407 | expenses (model, repositories, budget screen, form), auth, settings, `core/storage`, `env`, tests and `tool/check_layers.sh` | catalogue, trips, core |
 
 Full table, workflow and contributions: [TEAM.md](TEAM.md).
 
@@ -66,11 +64,11 @@ Full list with rejected alternatives: [docs/decisions.md](docs/decisions.md).
 - `fromJson` reads every field through `json.read<T>('field')`, which throws a `TypeError` naming the field, and the repository turns it into `BadResponseException('resource: field …')`. — Mukhamedali Daniyaruly
 - Only the countries list is cached to a file and the banner appears only when `fromCache` is true; trips show an honest offline error instead of a stale editable list. — Mukhamedali Daniyaruly
 - Settings are read in `main()` before `runApp`, so the dark theme never flashes light on start. — Tursynkhan Alikhan
-- Trips are searched and paged by MockAPI itself (`search`, `page`, `limit`, `sortBy`); the app never filters a list it fetched whole. — Suleimen Madi
-- `ExpensesModel` gets the `Trip` and computes total / left / progress from both resources, so the join has unit tests and the screen only shows numbers. — Zhaxybayev Aibar
-- The trips list changes only after the server answers: create and update insert the object the server returned, delete removes the row after 200/204. — Suleimen Madi
-- `durationDays` and `daysLeftFrom(today)` live in `Trip`; `today` is a parameter so the test does not depend on the clock. — Suleimen Madi
-- Every form rule (end after start, budget ≥ 0, two-letter code) is a static method in `TripValidators` with its own unit test. — Suleimen Madi
+- Trips are searched and paged by MockAPI itself (`search`, `page`, `limit`, `sortBy`); the app never filters a list it fetched whole. — Mukhamedali Daniyaruly
+- `ExpensesModel` gets the `Trip` and computes total / left / progress from both resources, so the join has unit tests and the screen only shows numbers. — Tursynkhan Alikhan
+- The trips list changes only after the server answers: create and update insert the object the server returned, delete removes the row after 200/204. — Mukhamedali Daniyaruly
+- `durationDays` and `daysLeftFrom(today)` live in `Trip`; `today` is a parameter so the test does not depend on the clock. — Mukhamedali Daniyaruly
+- Every form rule (end after start, budget ≥ 0, two-letter code) is a static method in `TripValidators` with its own unit test. — Mukhamedali Daniyaruly
 - The fake repositories keep the same rules as the server (ids from the "server", 404 on an unknown id) and can fail on demand with `fail` / `FAKE_FAIL`. — Tursynkhan Alikhan
 
 ## Pre-release checklist (14 boxes)

@@ -6,8 +6,8 @@
 | Feature | What it does | Owner |
 |---|---|---|
 | catalogue | every country, search, region filter, offline cache | Mukhamedali Daniyaruly |
-| trips | CRUD on MockAPI, server search as you type, infinite scroll | Suleimen Madi |
-| expenses | expenses per trip, budget left, totals per category | Zhaxybayev Aibar |
+| trips | CRUD on MockAPI, server search as you type, infinite scroll | Mukhamedali Daniyaruly |
+| expenses | expenses per trip, budget left, totals per category | Tursynkhan Alikhan |
 | auth + settings | login gate, token, dark mode, default region, photo, About | Tursynkhan Alikhan |
 
 **Screens** (9)
@@ -21,9 +21,9 @@ login (form states) · countries (loading / error / empty / list, stale banner) 
 
 **Storage and device.** Token → secure storage; dark mode, region, photo path → shared_preferences; countries cache → file in the documents directory; camera for the profile photo.
 
-**Split.** Mukhamedali Daniyaruly: catalogue + core/api + release. Suleimen Madi: trips. Zhaxybayev Aibar: expenses. Tursynkhan Alikhan: auth + settings + storage + tests. Each demos their own feature.
+**Split.** Mukhamedali Daniyaruly: catalogue + trips + core/api + release. Tursynkhan Alikhan: expenses + auth + settings + storage + tests. Each demos their own features.
 
-**Team:** Mukhamedali Daniyaruly (23B031269), Suleimen Madi (23B030398), Zhaxybayev Aibar (23B030353), Tursynkhan Alikhan (23B030407). Endterm and Final are the same project: submitted for the Endterm, defended at the Final.
+**Team:** Mukhamedali Daniyaruly (23B031269), Tursynkhan Alikhan (23B030407). Endterm and Final are the same project: submitted for the Endterm, defended at the Final.
 
 **Risks**
 1. The countries API changes or closes (REST Countries already closed v1–v4, so we moved to countries.dev) → only `HttpCountryRepository` and `Country.fromJson` change; screens stay.
