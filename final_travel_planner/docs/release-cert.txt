@@ -1,0 +1,26 @@
+﻿Alias name: upload
+Creation date: 12 ???. 2026??.
+Entry type: PrivateKeyEntry
+Certificate chain length: 1
+Certificate[1]:
+Owner: CN=Alikhan, OU=Unknown, O=Unknown, L=Unknown, ST=Unknown, C=Unknown
+Issuer: CN=Alikhan, OU=Unknown, O=Unknown, L=Unknown, ST=Unknown, C=Unknown
+Serial number: a72dcd0070660327
+Valid from: Sat Dec 12 14:02:12 QYZT 2026 until: Wed Apr 29 14:02:12 QYZT 2054
+Certificate fingerprints:
+	 SHA1: C2:C4:A8:3F:30:04:2B:39:EF:DD:E0:A9:8F:55:F2:66:CA:7C:21:D3
+	 SHA256: 99:FF:93:FF:25:9E:E9:33:84:72:DE:F8:0C:42:E7:74:61:56:04:13:CD:9B:B0:32:46:92:1C:9A:71:FA:BE:A2
+Signature algorithm name: SHA384withRSA
+Subject Public Key Algorithm: 2048-bit RSA key
+Version: 3
+
+Extensions: 
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 5C 2D 7F 6C 46 79 30 B3   5F 5F 5B 7D 87 99 D7 3B  \-.lFy0.__[....;
+0010: 22 0C 07 F7                                        "...
+]
+]
+
